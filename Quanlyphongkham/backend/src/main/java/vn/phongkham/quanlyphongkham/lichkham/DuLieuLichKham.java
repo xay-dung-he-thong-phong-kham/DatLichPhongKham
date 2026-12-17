@@ -10,7 +10,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
 
-public final class DuLieuLichKham {
+public final class  DuLieuLichKham {
 
     private DuLieuLichKham() {}
 

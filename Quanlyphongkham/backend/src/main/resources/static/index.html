@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="vi" data-giao-dien="toi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>ClinicCare · Quản lý phòng khám</title>
+  <link rel="stylesheet" href="/phong-kham.css">
+  <script src="/phong-kham.js" defer></script>
+</head>
+<body>
+  <a class="bo-qua" href="#noi-dung">Đến nội dung</a>
+  <aside class="sidebar" id="thanh-ben">
+    <a class="logo" href="#tong-quan">
+      <span class="logo-icon" aria-hidden="true">♥</span>
+      <span><strong>ClinicCare</strong><small>Quản lý phòng khám</small></span>
+    </a>
+    <nav class="menu" aria-label="Menu chính">
+      <a href="#tong-quan" data-page="tong-quan"><span aria-hidden="true">◈</span> Tổng quan</a>
+      <a href="#lich-kham" data-page="lich-kham"><span aria-hidden="true">▦</span> Lịch khám</a>
+      <a href="#benh-nhan" data-page="benh-nhan" data-role="QUAN_TRI" hidden><span aria-hidden="true">♟</span> Bệnh nhân</a>
+      <a href="#bac-si" data-page="bac-si"><span aria-hidden="true">✚</span> Bác sĩ</a>
+      <a href="#ho-so" data-page="ho-so" data-role="BENH_NHAN BAC_SI QUAN_TRI" hidden><span aria-hidden="true">▤</span> Hồ sơ khám</a>
+      <a href="#don-thuoc" data-page="don-thuoc" data-role="BENH_NHAN BAC_SI QUAN_TRI" hidden><span aria-hidden="true">▣</span> Đơn thuốc</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="dau-ten" id="chu-cai-tai-khoan" aria-hidden="true">CC</span>
+      <span><strong id="ten-tai-khoan">Khách</strong><small id="vai-tro">ClinicCare</small></span>
+    </div>
+  </aside>
+  <div class="man-che" id="man-che" hidden></div>
+
+  <div class="noi-dung">
+    <header class="topbar">
+      <button type="button" class="nut-vien nut-menu" id="nut-menu" aria-controls="thanh-ben" aria-expanded="false">☰ <span>Menu</span></button>
+      <h1 id="tieu-de-trang">Tổng quan</h1>
+      <div class="tac-vu-dau-trang">
+        <form class="tim-dau-trang" id="form-tim-dau-trang" role="search">
+          <input type="search" id="tim-dau-trang" aria-label="Tìm trên trang hiện tại" placeholder="Tìm kiếm">
+          <button type="submit" class="nut-vien">Tìm</button>
+        </form>
+        <button type="button" class="nut-vien nut-thong-bao" id="mo-thong-bao" aria-label="Thông báo lịch khám" data-role="BENH_NHAN BAC_SI QUAN_TRI" hidden>🔔</button>
+        <button type="button" class="nut-chinh" id="nut-dang-nhap">Đăng nhập</button>
+        <details id="menu-tai-khoan" class="menu-tai-khoan">
+          <summary>
+            <span class="dau-ten" id="chu-cai-dau-trang" aria-hidden="true">CC</span>
+            <span class="ten-dau-trang"><strong id="ten-dau-trang">Khách</strong><small id="vai-tro-dau-trang"></small></span>
+            <span aria-hidden="true">⌄</span>
+          </summary>
+          <div class="tuy-chon-tai-khoan">
+            <button type="button" class="nut-vien" id="doi-giao-dien">Giao diện sáng</button>
+            <button type="button" class="nut-vien" id="nut-dang-xuat" hidden>Đăng xuất</button>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="noi-dung" tabindex="-1">
+      <p class="thong-bao" id="thong-bao-chung" role="status" hidden></p>
+      <section id="tong-quan" aria-label="Tổng quan" class="trang">
+        <div class="welcome-card">
+          <div>
+            <p class="welcome-label" id="ngay-hom-nay"></p>
+            <h2 id="loi-chao">Chào mừng đến ClinicCare</h2>
+            <p id="mo-ta-chao">Xem bác sĩ và khung giờ khám còn trống.</p>
+            <button class="nut-chinh nut-welcome" type="button" id="dat-lich-trang-chu">Xem giờ khám</button>
+          </div>
+          <div class="welcome-icon" aria-hidden="true">✚</div>
+        </div>
+        <div class="thong-ke" aria-label="Thống kê lịch khám">
+          <div class="the-so-lieu"><span class="bieu-tuong mau-xanh" aria-hidden="true">▦</span><div><small>Lịch hôm nay</small><strong id="so-lich-hom-nay">—</strong></div></div>
+          <div class="the-so-lieu"><span class="bieu-tuong mau-cam" aria-hidden="true">◷</span><div><small id="nhan-the-thong-ke">Lịch sắp tới</small><strong id="so-lich-sap-toi">—</strong></div></div>
+          <div class="the-so-lieu"><span class="bieu-tuong mau-luc" aria-hidden="true">✓</span><div><small>Đã hoàn thành</small><strong id="so-lich-xong">—</strong></div></div>
+          <div class="the-so-lieu"><span class="bieu-tuong mau-tim" aria-hidden="true">✚</span><div><small>Bác sĩ</small><strong id="so-bac-si">—</strong></div></div>
+        </div>
+        <div class="chia-cot">
+          <section class="the" aria-labelledby="tieu-de-lich-hom-nay">
+            <div class="dau-the"><h2 id="tieu-de-lich-hom-nay">Lịch khám hôm nay</h2><a class="nut-vien" href="#lich-kham">Xem lịch</a></div>
+            <ul class="danh-sach-lich" id="lich-tom-tat"></ul>
+          </section>
+          <section class="the" aria-labelledby="tieu-de-thao-tac">
+            <div class="dau-the"><h2 id="tieu-de-thao-tac">Thao tác nhanh</h2></div>
+            <ul class="thao-tac">
+              <li data-role="BENH_NHAN QUAN_TRI" hidden><button type="button" id="dat-lich-nhanh"><span aria-hidden="true">▦</span> Đặt lịch khám <b aria-hidden="true">›</b></button></li>
+              <li data-role="QUAN_TRI" hidden><button type="button" id="them-benh-nhan-nhanh"><span aria-hidden="true">♟</span> Thêm bệnh nhân <b aria-hidden="true">›</b></button></li>
+              <li data-role="BAC_SI" hidden><button type="button" class="chon-lich-hoan-thanh"><span aria-hidden="true">✓</span> Hoàn thành khám <b aria-hidden="true">›</b></button></li>
+              <li data-role="BAC_SI BENH_NHAN QUAN_TRI" hidden><a href="#ho-so"><span aria-hidden="true">▤</span> Xem hồ sơ khám <b aria-hidden="true">›</b></a></li>
+              <li><a href="#bac-si"><span aria-hidden="true">✚</span> Xem đội ngũ bác sĩ <b aria-hidden="true">›</b></a></li>
+            </ul>
+          </section>
+        </div>
+        <div class="chia-cot chia-cot-deu">
+          <section class="the" aria-labelledby="tieu-de-bac-si-tom-tat">
+            <div class="dau-the"><h2 id="tieu-de-bac-si-tom-tat">Đội ngũ bác sĩ</h2><a class="nut-vien" href="#bac-si">Xem tất cả</a></div>
+            <ul class="danh-sach-lich" id="bac-si-tom-tat"></ul>
+          </section>
+          <section class="the" aria-labelledby="tieu-de-thong-bao-lich" data-role="BENH_NHAN BAC_SI QUAN_TRI" hidden>
+            <div class="dau-the"><h2 id="tieu-de-thong-bao-lich">Thông báo lịch khám</h2></div>
+            <ul class="danh-sach-lich" id="thong-bao-lich" aria-live="polite"></ul>
+          </section>
+        </div>
+      </section>
+
+      <section id="lich-kham" aria-label="Lịch khám" class="trang" hidden>
+        <div class="dau-muc">
+          <h2>Quản lý lịch khám</h2>
+          <button type="button" class="nut-chinh" id="dat-lich-moi" data-role="BENH_NHAN QUAN_TRI" hidden>+ Đặt lịch mới</button>
+        </div>
+        <div class="bo-loc" id="bo-loc-lich" hidden>
+          <label>Tìm theo tên<input id="tim-lich" type="search" placeholder="Bệnh nhân hoặc bác sĩ"></label>
+          <label>Ngày<select id="loc-ngay"><option value="">Tất cả ngày</option><option value="hom-nay">Hôm nay</option><option value="sap-toi">Sắp tới</option><option value="den-gio">Đã đến giờ khám</option></select></label>
+          <label>Khoa<select id="loc-khoa"><option value="">Tất cả khoa</option></select></label>
+          <label>Trạng thái<select id="loc-trang-thai"><option value="">Tất cả trạng thái</option><option value="DA_DAT">Đã đặt</option><option value="DA_HOAN_THANH">Hoàn thành</option><option value="DA_HUY">Đã hủy</option></select></label>
+        </div>
+        <div class="the" id="vung-lich"></div>
+      </section>
+
+      <section id="bac-si" aria-label="Bác sĩ" class="trang" hidden>
+        <div class="dau-muc">
+          <h2>Danh sách bác sĩ</h2>
+          <div class="nhom-nut" data-role="QUAN_TRI" hidden>
+            <button type="button" class="nut-vien" id="them-khung">+ Tạo khung giờ</button>
+            <button type="button" class="nut-chinh" id="them-bac-si">+ Thêm bác sĩ</button>
+          </div>
+        </div>
+        <div class="luoi-the luoi-bac-si" id="vung-bac-si"></div>
+      </section>
+
+      <section id="benh-nhan" aria-label="Bệnh nhân" class="trang" hidden>
+        <div class="dau-muc">
+          <h2>Danh sách bệnh nhân</h2>
+          <button type="button" class="nut-chinh" id="them-benh-nhan">+ Thêm bệnh nhân</button>
+        </div>
+        <div class="danh-sach-benh-nhan" id="vung-benh-nhan"></div>
+      </section>
+      <section id="ho-so" aria-label="Hồ sơ khám" class="trang" hidden>
+        <div class="dau-muc">
+          <h2>Hồ sơ khám bệnh</h2>
+          <button type="button" class="nut-chinh chon-lich-hoan-thanh" data-role="BAC_SI" hidden>Hoàn thành khám</button>
+        </div>
+        <div class="the" id="vung-ho-so"></div>
+      </section>
+      <section id="don-thuoc" aria-label="Đơn thuốc" class="trang" hidden>
+        <div class="dau-muc">
+          <h2>Đơn thuốc</h2>
+          <button type="button" class="nut-chinh chon-lich-hoan-thanh" data-role="BAC_SI" hidden>Chọn lịch để kê đơn</button>
+        </div>
+        <div class="luoi-the" id="vung-don-thuoc"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="hop-thoai" aria-labelledby="tieu-de-hop">
+    <div class="dau-hop"><h2 id="tieu-de-hop"></h2><button type="button" class="nut-vien" id="dong-hop" aria-label="Đóng">×</button></div>
+    <div class="than-hop" id="than-hop"></div>
+  </dialog>
+
+  <template id="mau-dang-nhap">
+    <form>
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Mật khẩu<input name="matKhau" type="password" autocomplete="current-password" maxlength="72" required></label>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button type="button" class="nut-vien" data-dang-ky>Tạo tài khoản bệnh nhân</button><button class="nut-chinh">Đăng nhập</button></div>
+    </form>
+  </template>
+  <template id="mau-tai-khoan">
+    <form>
+      <label>Họ tên<input name="hoTen" autocomplete="name" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+      <div class="cap-truong" data-ho-so-bac-si hidden>
+        <label>Chức vụ<input name="chucVu" maxlength="120" disabled></label>
+        <label>Khoa<input name="khoa" maxlength="120" disabled></label>
+      </div>
+      <label>Mật khẩu<input type="password" name="matKhau" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button class="nut-chinh">Tạo tài khoản</button></div>
+    </form>
+  </template>
+  <template id="mau-sua-bac-si">
+    <form>
+      <label>Chức vụ<input name="chucVu" maxlength="120" required></label>
+      <label>Khoa<input name="khoa" maxlength="120" required></label>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button class="nut-chinh">Lưu thông tin</button></div>
+    </form>
+  </template>
+
+  <template id="mau-dat-lich">
+    <form>
+      <label data-chon-benh-nhan hidden>Bệnh nhân<select name="maBenhNhan" disabled></select></label>
+      <div class="cap-truong">
+        <label>Bác sĩ<select name="maBacSi" required></select></label>
+        <label>Ngày khám<input type="date" name="ngay" required></label>
+      </div>
+      <label>Giờ khám<select name="maKhungGio" required disabled></select></label>
+      <p class="goi-y" data-tinh-trang-gio role="status">Chọn bác sĩ và ngày khám.</p>
+      <label data-ly-do>Lý do khám<textarea name="lyDoKham" rows="3" maxlength="500"></textarea></label>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button class="nut-chinh" data-xac-nhan>Đặt lịch</button></div>
+    </form>
+  </template>
+  <template id="mau-khung-gio">
+    <form>
+      <label>Bác sĩ<select name="maBacSi" required></select></label>
+      <label>Bắt đầu lúc<input type="datetime-local" name="batDauLuc" required step="1800"></label>
+      <p class="goi-y">Mỗi khung kéo dài 30 phút theo giờ Việt Nam, bắt đầu vào phút 00 hoặc 30.</p>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button class="nut-chinh">Tạo khung giờ</button></div>
+    </form>
+  </template>
+  <template id="mau-hoan-thanh">
+    <form>
+      <p class="goi-y" data-thong-tin-lich></p>
+      <label>Chẩn đoán<textarea name="chanDoan" rows="2" maxlength="500" required></textarea></label>
+      <label>Ghi chú<textarea name="ghiChu" rows="2" maxlength="5000"></textarea></label>
+      <div class="dau-muc dau-thuoc"><h3>Đơn thuốc</h3><button type="button" class="nut-vien" data-them-thuoc>+ Thêm mục thuốc</button></div>
+      <div data-cac-muc-thuoc></div>
+      <p class="loi-form" role="alert" hidden></p>
+      <div class="chan-hop"><button class="nut-chinh">Lưu và hoàn thành</button></div>
+    </form>
+  </template>
+  <template id="mau-muc-thuoc">
+    <fieldset class="muc-thuoc">
+      <legend>Mục thuốc</legend>
+      <label>Tên thuốc<input name="tenThuoc" maxlength="200" required></label>
+      <div class="cap-truong">
+        <label>Liều dùng<input name="lieuDung" maxlength="100" required></label>
+        <label>Tần suất<input name="tanSuat" maxlength="100" required></label>
+      </div>
+      <div class="cap-truong">
+        <label>Số ngày<input type="number" min="1" max="65535" name="soNgay" required></label>
+        <label>Hướng dẫn<input name="huongDan" maxlength="500"></label>
+      </div>
+      <button type="button" class="nut-vien" data-bo-muc>Bỏ mục</button>
+    </fieldset>
+  </template>
+</body>
+</html>

@@ -9,13 +9,20 @@
 
        & 'D:\ClinicCare-MySQL\Mo-MySQL.ps1'
 
-3. Trong **Run → Edit Configurations**, cấu hình **QuanLyPhongKhamApplication** dùng Program arguments dưới đây để đọc thông tin đăng nhập MySQL trên máy này.
-
-       --spring.config.additional-location=file:D:/ClinicCare-MySQL/ket-noi.properties
-
+3. Kiểm tra tệp src/main/resources/application.properties trong backend. Ba dòng spring.datasource.url, spring.datasource.username và spring.datasource.password là thông tin kết nối MySQL của máy.
 4. Chạy **QuanLyPhongKhamApplication**. Trong IntelliJ, bật Preview của file này rồi bấm [Mở ClinicCare](http://127.0.0.1:8080/).
 
-Dữ liệu của đồ án nằm trên MySQL. Khi chạy trên máy khác, dùng **Server → Data Export** trong Workbench để xuất schema từ máy đang có dữ liệu, rồi dùng **Server → Data Import** trên máy mới. Trong cấu hình Run của IntelliJ trên máy mới, đặt DB_URL, DB_USER và DB_PASSWORD theo MySQL của máy đó.
+Dữ liệu của đồ án nằm trên MySQL. Để chạy trên máy khác, dùng **Server → Data Export** trong Workbench để xuất schema từ máy đang có dữ liệu, rồi dùng **Server → Data Import** trên máy mới. Trong backend, tạo tệp src/main/resources/application.properties với nội dung dưới đây và điền tài khoản MySQL trên máy đó.
+
+    server.address=127.0.0.1
+    server.servlet.session.timeout=30m
+    server.servlet.session.cookie.same-site=lax
+    spring.datasource.url=jdbc:mysql://127.0.0.1:3307/quan_ly_phong_kham?sslMode=REQUIRED
+    spring.datasource.username=TEN_TAI_KHOAN_MYSQL
+    spring.datasource.password=MAT_KHAU_MYSQL
+    spring.mvc.problemdetails.enabled=true
+
+Đổi cổng và schema trong URL theo MySQL của máy mới. Git bỏ qua application.properties vì tệp này chứa mật khẩu riêng.
 
 ## Tài khoản để chạy thử
 
